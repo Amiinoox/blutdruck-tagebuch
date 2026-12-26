@@ -1,0 +1,7 @@
+node_modules/
+.claude/
+# Niemals Gesundheitsdaten ins Repository: alle Exporte der App ausschliessen
+blutdruck-sicherung*.json
+blutdruck-bericht*.pdf
+blutdruck-werte*.csv
+*.ics

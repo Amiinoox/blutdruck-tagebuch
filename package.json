@@ -1,0 +1,9 @@
+{
+  "name": "blutdruck-tagebuch",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "node werkzeuge/server.mjs"
+  }
+}
