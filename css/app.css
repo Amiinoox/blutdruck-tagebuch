@@ -1,19 +1,20 @@
 :root {
   color-scheme: light dark;
-  --grund: #f1f5f1; --flaeche: #ffffff; --flaeche2: #e6ede8; --rahmen: #d3ddd6;
-  --text: #1d2a26; --leise: #54645d; --akzent: #24705a; --auf-akzent: #ffffff; --akzent-hell: #dcece4;
+  --marke: #661633; --auf-marke: #ffffff; --auf-marke-leise: #e6cdd6; /* Kopf, Leiste, Icon */
+  --grund: #f8f2f4; --flaeche: #ffffff; --flaeche2: #efe3e7; --rahmen: #dfcdd3;
+  --text: #2a1a20; --leise: #6b545c; --akzent: #661633; --akzent-flaeche: #661633; --auf-akzent: #ffffff; --akzent-hell: #f3dfe6;
   --morgens: #b86e00; --abends: #3f5bd0;
-  --gefahr: #a93226; --hinweis: #fdf1dc; --hinweis-rand: #e3b96a; --notfall: #fdeeea; --notfall-rand: #d9816f;
+  --gefahr: #b3201a; --hinweis: #fdf1dc; --hinweis-rand: #e3b96a; --notfall: #fdeeea; --notfall-rand: #d9816f; --notruf: #c4161c;
   --blatt: #3f9a6d; --blatt2: #5fb184; --stiel: #3b8059; --bluete: #ef9db0; --bluetenmitte: #f2c14e; --topf: #c9795a; --rand: #b5674a; --erde: #6b4f3f;
   --oben: env(safe-area-inset-top, 0px); --unten: env(safe-area-inset-bottom, 0px);
   --links: max(16px, env(safe-area-inset-left, 0px)); --rechts: max(16px, env(safe-area-inset-right, 0px));
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --grund: #111715; --flaeche: #1c2321; --flaeche2: #29322f; --rahmen: #36413d;
-    --text: #e8efeb; --leise: #a5b4ad; --akzent: #83cfae; --auf-akzent: #0d2119; --akzent-hell: #21392f;
+    --grund: #170e11; --flaeche: #24181c; --flaeche2: #35252b; --rahmen: #48333b;
+    --text: #f3e9ec; --leise: #bda9b0; --akzent: #eb9db5; --akzent-flaeche: #8f2a4e; --akzent-hell: #43202d;
     --morgens: #c98500; --abends: #6f86ea;
-    --gefahr: #f29a8c; --hinweis: #33290f; --hinweis-rand: #8a6a22; --notfall: #3a201b; --notfall-rand: #a85a4a;
+    --gefahr: #f29a8c; --hinweis: #33290f; --hinweis-rand: #8a6a22; --notfall: #3a201b; --notfall-rand: #c06a58;
     --blatt: #58b184; --blatt2: #79c79d; --stiel: #5aa27a;
   }
 }
@@ -41,25 +42,27 @@ button { cursor: pointer; touch-action: manipulation; }
 /* Rahmen */
 #kopf {
   position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between;
-  padding: calc(var(--oben) + 4px) var(--rechts) 4px var(--links); background: var(--grund); color: var(--leise); font-size: 15px;
+  padding: calc(var(--oben) + 6px) var(--rechts) 6px var(--links); background: var(--marke); color: var(--auf-marke); font-size: 15px;
 }
-#notfall { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px 0 12px; border: 0; background: none; color: var(--gefahr); font-weight: 600; }
+#notfall { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 10px; border: 0; border-radius: 22px; background: #ffffff; color: var(--marke); font-weight: 600; }
 #notfall .symbol { width: 20px; height: 20px; }
 #inhalt {
   display: flex; flex-direction: column; gap: 14px; max-width: 640px; margin: 0 auto;
-  padding: 8px var(--rechts) calc(96px + var(--unten)) var(--links);
+  padding: 16px var(--rechts) calc(96px + var(--unten)) var(--links);
 }
 #inhalt > h2 { margin-top: 12px; }
 #leiste {
   position: fixed; inset: auto 0 0; z-index: 2; display: flex; justify-content: center;
   padding: 4px env(safe-area-inset-right, 0px) var(--unten) env(safe-area-inset-left, 0px);
-  background: var(--flaeche); border-top: 1px solid var(--rahmen);
+  background: var(--marke);
 }
 #leiste button {
-  flex: 1; max-width: 128px; min-height: 52px; padding: 4px 0; border: 0; background: none; color: var(--leise);
+  flex: 1; max-width: 128px; min-height: 52px; padding: 4px 0; border: 0; background: none; color: var(--auf-marke-leise);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px;
 }
-#leiste [aria-current] { color: var(--akzent); font-weight: 600; }
+#leiste [aria-current] { color: var(--auf-marke); font-weight: 700; }
+#leiste [aria-current] .symbol { width: 56px; padding: 2px 0; height: 28px; margin: -2px 0; border-radius: 14px; background: rgb(255 255 255 / .2); }
+#kopf :focus-visible, #leiste :focus-visible, .ablauf-kopf :focus-visible { outline-color: #ffffff; }
 
 /* Bausteine */
 .karte { background: var(--flaeche); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
@@ -69,7 +72,7 @@ button { cursor: pointer; touch-action: manipulation; }
   border: 1px solid var(--rahmen); border-radius: 14px; background: var(--flaeche); color: var(--text);
   font-weight: 600; text-align: center; text-decoration: none; width: 100%;
 }
-.knopf.haupt { background: var(--akzent); border-color: var(--akzent); color: var(--auf-akzent); }
+.knopf.haupt { background: var(--akzent-flaeche); border-color: var(--akzent-flaeche); color: var(--auf-akzent); }
 .knopf.haupt small { color: inherit; }
 .knopf.riesig { min-height: 64px; font-size: 20px; }
 .knopf.schlicht { border-color: transparent; background: none; color: var(--akzent); }
@@ -92,7 +95,7 @@ button { cursor: pointer; touch-action: manipulation; }
 .segment { display: flex; background: var(--flaeche2); border-radius: 14px; padding: 3px; }
 .segment button { flex: 1; min-height: 44px; border: 0; border-radius: 11px; background: none; font-size: 16px; }
 .segment [aria-pressed=true] { background: var(--flaeche); font-weight: 600; box-shadow: 0 1px 3px rgb(0 0 0 / .14); }
-@media (prefers-color-scheme: dark) { .segment [aria-pressed=true] { background: #45524d; } }
+@media (prefers-color-scheme: dark) { .segment [aria-pressed=true] { background: #5a414a; } }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { min-height: 44px; padding: 8px 14px; border: 1px solid var(--rahmen); border-radius: 22px; background: var(--flaeche); font-size: 16px; }
 .chip[aria-pressed=true] { background: var(--akzent-hell); border-color: var(--akzent); font-weight: 600; }
@@ -111,7 +114,7 @@ input::-webkit-date-and-time-value { text-align: left; }
 .schalter small { display: block; }
 .schalter input { appearance: none; -webkit-appearance: none; flex: none; width: 52px; height: 32px; margin: 0; border-radius: 16px; background: var(--leise); position: relative; }
 .schalter input::after { content: ""; position: absolute; inset: 3px auto auto 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: translate .15s; }
-.schalter input:checked { background: var(--akzent); }
+.schalter input:checked { background: var(--akzent-flaeche); }
 .schalter input:checked::after { translate: 20px 0; }
 .fuss { padding: 12px 0; }
 
@@ -128,9 +131,9 @@ input::-webkit-date-and-time-value { text-align: left; }
 
 /* Messung */
 #ablauf { position: fixed; inset: 0; z-index: 5; overflow-y: auto; overscroll-behavior: contain; background: var(--grund); }
-.ablauf-kopf { display: flex; align-items: center; gap: 8px; padding: calc(var(--oben) + 4px) var(--rechts) 0 calc(var(--links) - 10px); color: var(--leise); }
+.ablauf-kopf { display: flex; align-items: center; gap: 8px; padding: calc(var(--oben) + 6px) var(--rechts) 6px calc(var(--links) - 10px); background: var(--marke); color: var(--auf-marke); }
 .rund { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; }
-.ablauf-inhalt { display: flex; flex-direction: column; gap: 20px; max-width: 560px; margin: 0 auto; padding: 12px var(--rechts) calc(28px + var(--unten)) var(--links); }
+.ablauf-inhalt { display: flex; flex-direction: column; gap: 20px; max-width: 560px; margin: 0 auto; padding: 20px var(--rechts) calc(28px + var(--unten)) var(--links); }
 .ablauf-inhalt.ergebnis { min-height: 100%; justify-content: center; padding-top: calc(var(--oben) + 24px); }
 .tipps { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
 .werteingabe, .angaben { display: flex; flex-direction: column; gap: 14px; }
@@ -160,7 +163,7 @@ input::-webkit-date-and-time-value { text-align: left; }
 /* Notfall */
 .notfall-inhalt, .anrufe { display: flex; flex-direction: column; gap: 12px; }
 .ergebnis .notfall-inhalt { background: var(--flaeche); border-left: 5px solid var(--notfall-rand); border-radius: 18px; padding: 18px 16px; }
-.knopf.notruf { background: #a93226; border-color: #a93226; color: #fff; }
+.knopf.notruf { background: var(--notruf); border-color: var(--notruf); color: #fff; }
 .knopf.notruf small { color: #fff; }
 
 /* Verlauf */
@@ -203,7 +206,7 @@ progress::-moz-progress-bar { background: var(--akzent); }
 .abzeichen > div { display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 15px; line-height: 1.3; }
 .abzeichen small { font-size: 14px; }
 .medaille { display: grid; place-items: center; width: 60px; height: 60px; margin-bottom: 6px; border-radius: 50%; border: 2px dashed var(--rahmen); color: var(--leise); font-weight: 700; font-size: 18px; }
-.hat .medaille { border: 0; background: var(--akzent); color: var(--auf-akzent); }
+.hat .medaille { border: 0; background: var(--akzent-flaeche); color: var(--auf-akzent); }
 
 /* Dialog und Meldung */
 dialog { width: min(calc(100vw - 32px), 460px); max-height: calc(100dvh - var(--oben) - var(--unten) - 24px); overflow-y: auto; padding: 20px; border: 0; border-radius: 22px; background: var(--flaeche); color: var(--text); }

@@ -2,7 +2,7 @@
 // danach immer aus dem Speicher geladen.
 // WICHTIG: Bei jeder Änderung an der App die VERSION erhöhen. Erst dadurch
 // bekommt das iPhone die neue Fassung.
-const VERSION = '3';
+const VERSION = '4';
 const VORSILBE = 'blutdruck-tagebuch-';
 const SPEICHER = VORSILBE + VERSION;
 const DATEIEN = [
@@ -10,10 +10,10 @@ const DATEIEN = [
   'index.html',
   'manifest.webmanifest',
   'css/app.css',
-  'icons/apple-touch-icon.png',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
-  'icons/maskable-512.png',
+  'icons/apple-touch-icon-v2.png',
+  'icons/icon-192-v2.png',
+  'icons/icon-512-v2.png',
+  'icons/maskable-512-v2.png',
   'js/ansichten/belohnung.js',
   'js/ansichten/bericht.js',
   'js/ansichten/eingabe.js',
